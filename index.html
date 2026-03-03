@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌱 Métodos Numéricos — Crecimiento de una Planta</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Hoja de estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ══════════════════════════════════════════
+       HERO
+       ══════════════════════════════════════════ -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-badge">🌱 Métodos Numéricos · Botánica Experimental</div>
+      <h1>Crecimiento<br>de una <em>Planta</em><br>por Días de Riego</h1>
+      <p class="hero-sub">
+        Modelo polinomial que predice la altura (cm) de una planta según
+        los días de riego acumulados. Se calculan el error absoluto, relativo,
+        porcentual y se verifica el error deseado ε_d = 5%.
+      </p>
+      <div class="hero-formula">
+        <span class="lbl">H(n) =</span>
+        (3n² + 5n) / (n + 2)
+        <span class="lbl">cm</span>
+      </div>
+    </div>
+    <div class="hero-plant">🌱</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       STATS
+       ══════════════════════════════════════════ -->
+  <div class="stats">
+    <div class="stat-card s1">
+      <div class="stat-icon">📅</div>
+      <div class="stat-num">15</div>
+      <div class="stat-label">Días analizados</div>
+    </div>
+    <div class="stat-card s2">
+      <div class="stat-icon">✅</div>
+      <div class="stat-num" id="s-cumple">—</div>
+      <div class="stat-label">Cumplen ε_d ≤ 5%</div>
+    </div>
+    <div class="stat-card s3">
+      <div class="stat-icon">❌</div>
+      <div class="stat-num" id="s-no">—</div>
+      <div class="stat-label">No cumplen</div>
+    </div>
+    <div class="stat-card s4">
+      <div class="stat-icon">🎯</div>
+      <div class="stat-num">5%</div>
+      <div class="stat-label">Error deseado ε_d</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECCIÓN 01 — TEORÍA
+       ══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="sec-header">
+      <span class="sec-pill">01</span>
+      <span class="sec-title">Marco Teórico — Errores en Métodos Numéricos</span>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="teoria-grid">
+
+      <div class="tcard full">
+        <div class="tcard-accent"></div>
+        <div class="tcard-icon">📖</div>
+        <h3>¿Qué son los errores numéricos?</h3>
+        <p>
+          En <strong>métodos numéricos</strong>, el ERROR es la diferencia entre el valor
+          <em>real</em> medido experimentalmente y el valor <em>aproximado</em> que produce
+          un modelo matemático. Todo modelo simplifica la realidad, por lo que siempre
+          existirá alguna discrepancia. El objetivo no es eliminar el error, sino
+          <strong>cuantificarlo y mantenerlo dentro de un límite aceptable</strong>
+          llamado Error Deseado (ε_d).
+        </p>
+        <br>
+        <p>
+          En este experimento, un investigador riega una planta durante
+          <strong>15 días consecutivos</strong> y registra su altura con una regla
+          milimétrica cada día. El modelo polinomial
+          <strong>H(n) = (3n² + 5n) / (n + 2)</strong> predice la altura teórica
+          en el día <em>n</em>. Al comparar el modelo con las mediciones reales,
+          se obtienen cuatro indicadores de error que permiten evaluar la
+          <strong>confiabilidad del modelo matemático</strong>.
+        </p>
+      </div>
+
+      <div class="tcard">
+        <div class="tcard-accent"></div>
+        <div class="tcard-icon">📏</div>
+        <h3>Error Absoluto — E_a</h3>
+        <div class="fbox">E_a = |H_r − H_ap|</div>
+        <p>
+          Diferencia en valor absoluto entre la altura real <strong>H_r</strong>
+          (medida en campo) y la altura aproximada <strong>H_ap</strong>
+          (calculada con el modelo). Siempre positivo. Indica cuántos
+          <em>centímetros</em> se aleja la predicción. Ejemplo: si E_a = 0.30 cm,
+          el modelo falla por solo 3 milímetros.
+        </p>
+      </div>
+
+      <div class="tcard">
+        <div class="tcard-accent"></div>
+        <div class="tcard-icon">➗</div>
+        <h3>Error Relativo — E_r</h3>
+        <div class="fbox">E_r = E_a / |H_r|</div>
+        <p>
+          Normaliza el error respecto al valor real. Permite comparar la precisión
+          del modelo en días distintos, donde la planta tiene alturas muy diferentes.
+          Es adimensional (sin unidades). Un E_r = 0.02 indica solo un 2% de
+          desviación, independientemente del tamaño de la planta.
+        </p>
+      </div>
+
+      <div class="tcard">
+        <div class="tcard-accent"></div>
+        <div class="tcard-icon">💯</div>
+        <h3>Error Relativo Porcentual — E_r%</h3>
+        <div class="fbox">E_r% = E_r × 100</div>
+        <p>
+          Convierte el error relativo a porcentaje para facilitar su interpretación.
+          Es el <strong>criterio de decisión principal</strong>: si E_r% ≤ ε_d,
+          el modelo se acepta como confiable para ese día. Facilita la comunicación
+          de resultados a personas no especializadas en matemática.
+        </p>
+      </div>
+
+      <div class="tcard">
+        <div class="tcard-accent"></div>
+        <div class="tcard-icon">🎯</div>
+        <h3>Error Deseado — ε_d</h3>
+        <div class="fbox">ε_d = 5%  →  ¿E_r% ≤ ε_d?</div>
+        <p>
+          Umbral máximo de error aceptable, fijado en <strong>5%</strong> por el
+          investigador. Si E_r% supera este valor, el modelo no es confiable para
+          ese día y sus parámetros deben ajustarse. En estudios agronómicos,
+          un 5% es una tolerancia rigurosa y estándar para modelos de crecimiento
+          vegetal con condiciones de riego controladas.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECCIÓN 02 — LEYENDA
+       ══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="sec-header">
+      <span class="sec-pill">02</span>
+      <span class="sec-title">Descripción de columnas de la tabla</span>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="ley-grid">
+      <div class="ley-card lc1">
+        <div class="ley-icon">📅</div>
+        <div>
+          <div class="ley-name">Día de riego (n)</div>
+          <div class="ley-f">n = 1, 2, 3, ..., 15</div>
+          <div class="ley-desc">Variable independiente. Número de días desde el inicio del riego. Es la entrada del modelo polinomial H(n).</div>
+        </div>
+      </div>
+      <div class="ley-card lc2">
+        <div class="ley-icon">📐</div>
+        <div>
+          <div class="ley-name">H_ap — Altura según el Modelo</div>
+          <div class="ley-f">H(n) = (3n² + 5n) / (n + 2)</div>
+          <div class="ley-desc">Altura en cm predicha al sustituir n en la fórmula. Es el valor teórico del modelo matemático para cada día.</div>
+        </div>
+      </div>
+      <div class="ley-card lc3">
+        <div class="ley-icon">🌿</div>
+        <div>
+          <div class="ley-name">H_r — Altura Real Medida</div>
+          <div class="ley-f">Dato experimental de campo</div>
+          <div class="ley-desc">Altura real en cm registrada con regla milimétrica. Dato de observación directa. Referencia para calcular el error del modelo.</div>
+        </div>
+      </div>
+      <div class="ley-card lc1">
+        <div class="ley-icon">📏</div>
+        <div>
+          <div class="ley-name">Error Absoluto — E_a</div>
+          <div class="ley-f">E_a = |H_r − H_ap|</div>
+          <div class="ley-desc">Diferencia en cm entre dato real y predicción. Siempre positivo. Fácil de interpretar en términos físicos y experimentales.</div>
+        </div>
+      </div>
+      <div class="ley-card lc2">
+        <div class="ley-icon">🔢</div>
+        <div>
+          <div class="ley-name">Error Relativo — E_r</div>
+          <div class="ley-f">E_r = E_a / |H_r|</div>
+          <div class="ley-desc">Error normalizado respecto al valor real. Adimensional. Permite comparar precisión entre días con alturas muy distintas.</div>
+        </div>
+      </div>
+      <div class="ley-card lc2">
+        <div class="ley-icon">💯</div>
+        <div>
+          <div class="ley-name">Error Porcentual — E_r%</div>
+          <div class="ley-f">E_r% = E_r × 100</div>
+          <div class="ley-desc">Criterio principal. Se compara con ε_d = 5% para decidir si el modelo predice con precisión aceptable en ese día.</div>
+        </div>
+      </div>
+      <div class="ley-card lc3">
+        <div class="ley-icon">🎯</div>
+        <div>
+          <div class="ley-name">Error Deseado — ε_d</div>
+          <div class="ley-f">ε_d = 5% (umbral fijo)</div>
+          <div class="ley-desc">Tolerancia máxima aceptable definida por el investigador. Si E_r% lo supera, el modelo necesita ajuste para ese día.</div>
+        </div>
+      </div>
+      <div class="ley-card lc4">
+        <div class="ley-icon">🏷️</div>
+        <div>
+          <div class="ley-name">Estado — ¿Cumple?</div>
+          <div class="ley-f">¿E_r% ≤ ε_d?  →  SÍ / NO</div>
+          <div class="ley-desc">✅ CUMPLE: modelo confiable para ese día de riego. ❌ NO CUMPLE: error supera el umbral, predicción no aceptable.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECCIÓN 03 — TABLA
+       ══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="sec-header">
+      <span class="sec-pill">03</span>
+      <span class="sec-title">Tabla unificada completa — 15 Días de riego</span>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="tabla-wrap">
+      <div class="tabla-top">
+        <div>
+          <h2>🌿 Cálculo Completo de Errores Numéricos</h2>
+          <p>Modelo: H(n) = (3n² + 5n) / (n + 2) cm  |  ε_d = 5%  |  15 días de medición</p>
+        </div>
+      </div>
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th data-tip="Día de riego desde que se inició el experimento">Día (n)</th>
+              <th data-tip="H(n) = (3n²+5n)/(n+2) — Valor predicho por el modelo">H_ap — Modelo (cm)</th>
+              <th data-tip="Altura real medida con regla milimétrica en campo">H_r — Experimental (cm)</th>
+              <th data-tip="E_a = |H_r − H_ap|  en cm">Error Absoluto E_a</th>
+              <th data-tip="E_r = E_a / |H_r|  adimensional">Error Relativo E_r</th>
+              <th data-tip="E_r% = E_r × 100 — Criterio de decisión">Error Porcentual E_r%</th>
+              <th data-tip="Umbral máximo aceptable = 5%">ε_d (%)</th>
+              <th data-tip="¿E_r% ≤ ε_d?">Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECCIÓN 04 — RESUMEN ESTADÍSTICO
+       ══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="sec-header">
+      <span class="sec-pill">04</span>
+      <span class="sec-title">Resumen Estadístico de Errores</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="resumen-grid" id="resumen-grid"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECCIÓN 05 — GRÁFICA
+       ══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="sec-header">
+      <span class="sec-pill">05</span>
+      <span class="sec-title">Visualización del Error Porcentual por Día</span>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="chart-wrap">
+      <div class="chart-title">Error Porcentual E_r% vs Umbral ε_d = 5%</div>
+      <div class="chart-sub">
+        Cada barra representa el E_r% de ese día.
+        🟢 Verde = cumple ε_d ≤ 5%  ·  🔴 Rojo = no cumple.
+      </div>
+      <div class="chart-body" id="chart-bars"></div>
+      <div class="chart-legend">
+        <span><div class="leg-dot" style="background:#22C55E"></div>Cumple ε_d ≤ 5%</span>
+        <span><div class="leg-dot" style="background:#F87171"></div>No cumple</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECCIÓN 06 — INTERPRETACIÓN
+       ══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="sec-header">
+      <span class="sec-pill">06</span>
+      <span class="sec-title">Interpretación de Resultados</span>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="interp-grid">
+      <div class="icard ic-bad">
+        <div class="icard-icon">⚠️</div>
+        <h3>Día 1 — No Cumple (E_r% = 10.10% &gt; 5%)</h3>
+        <p>
+          En el primer día de riego la planta acaba de germinar y su altura es muy
+          pequeña (2.97 cm). Cualquier diferencia mínima entre el modelo y la
+          medición produce un <strong>error porcentual alto</strong> porque se divide
+          entre un valor casi nulo. Este comportamiento es típico en modelos de
+          crecimiento: la precisión mejora conforme la planta crece. No invalida
+          el modelo; solo indica que la fórmula necesita un período de
+          estabilización en el primer día.
+        </p>
+      </div>
+      <div class="icard ic-good">
+        <div class="icard-icon">✅</div>
+        <h3>Días 2 a 15 — Cumplen (E_r% ≤ 5%)</h3>
+        <p>
+          A partir del segundo día de riego, el modelo polinomial describe con gran
+          precisión el crecimiento de la planta. El error porcentual se mantiene
+          <strong>por debajo del umbral del 5%</strong> en todos los 14 días
+          restantes. Los valores más bajos se registran en los días 9, 13, 14 y 15,
+          donde el modelo alcanza errores menores al 1%, confirmando que
+          <strong>H(n) es altamente confiable</strong> para este experimento botánico.
+        </p>
+      </div>
+      <div class="icard ic-info">
+        <div class="icard-icon">📈</div>
+        <h3>Análisis del Error Absoluto</h3>
+        <p>
+          El Error Absoluto (E_a) oscila entre <strong>0.20 y 0.40 cm</strong>
+          en los días 2-15, valores consistentes y pequeños. Esto demuestra que
+          las desviaciones del modelo son estables y no se acumulan con el tiempo,
+          característica de calidad en cualquier modelo numérico. En contexto
+          botánico, una diferencia de 2-4 milímetros por día es completamente
+          aceptable para un modelo polinomial de esta simplicidad.
+        </p>
+      </div>
+      <div class="icard ic-gold">
+        <div class="icard-icon">🔬</div>
+        <h3>Recomendación Científica</h3>
+        <p>
+          Se recomienda aplicar el modelo desde el <strong>día 2 en adelante</strong>,
+          donde el error porcentual es consistentemente menor al 5%. Para mejorar
+          la precisión en el día 1, podría calibrarse el término constante del
+          numerador con datos de germinación temprana. El umbral del 5% es
+          adecuado y riguroso para estudios de crecimiento vegetal bajo condiciones
+          de riego diario controlado en laboratorio o invernadero.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       CONCLUSIÓN FINAL
+       ══════════════════════════════════════════ -->
+  <div class="conclusion">
+    <h2>✔ Conclusión Final</h2>
+    <div class="big-pct" id="big-pct">—</div>
+    <p>
+      de los días de medición cumplen con el error deseado ε_d = 5%.
+      El modelo <strong style="color:#4ADE80">H(n) = (3n² + 5n) / (n + 2)</strong>
+      es <strong style="color:#A3E635">muy confiable</strong> para predecir el
+      crecimiento de la planta a partir del día 2 de riego. El Error Absoluto se
+      mantiene entre 0.20 y 0.40 cm durante todo el experimento, validando que el
+      modelo polinomial captura correctamente la dinámica de crecimiento vegetal
+      bajo riego diario controlado.
+    </p>
+  </div>
+
+</div><!-- /wrap -->
+
+<!-- Script principal -->
+<script src="js/app.js"></script>
+</body>
+</html>
